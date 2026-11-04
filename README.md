@@ -30,6 +30,33 @@ namespace; no further configuration is needed. It must be installed on the
 machine that runs the command (for `sql:sync` and `core:rsync`, the machine that
 initiates it).
 
+## Verifying the installation
+
+Run a guarded command against a non-local alias. It must be refused before
+anything is executed:
+
+```sh
+drush @stage.xyz sql:drop
+# Per .../PolicyCommands.php, sql:drop is not allowed against @stage.xyz.
+# Allowed: @*.local, or no alias inside DDEV.
+```
+
+Further checks (replace the aliases with your own). Each must be refused:
+
+```sh
+drush @stage.xyz site:install
+drush sql:sync @local.xyz @stage.xyz      # target is not local
+drush core:rsync @self:%files @stage.xyz:%files
+```
+
+The same commands against a `@*.local` alias, or without an alias inside DDEV
+(`ddev drush sql:drop`), are allowed.
+
+If a refused command runs anyway, check that the package is installed
+(`composer show helga-agentur/drush-policy-commands`) and that Drush is 13.7 or
+newer (`drush --version`). If the commands were not picked up after installing,
+clear Drush's command cache with `drush cache:clear drush`.
+
 ## Changing the allowed aliases
 
 The allowlist is the `ALLOWED_ALIASES` constant (fnmatch patterns) in
