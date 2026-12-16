@@ -25,6 +25,21 @@
         }
     },
     "minimum-stability": "stable",
+    "require-dev": {
+        "drush/drush": "^13.7",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "HelgaAgentur\\DrushPolicyCommands\\Tests\\": "tests"
+        }
+    },
+    "config": {
+        "allow-plugins": {}
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
     "extra": {
         "drupal-scaffold": {
             "file-mapping": {
