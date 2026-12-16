@@ -1,12 +1,20 @@
 {
     "name": "helga-agentur/drush-policy-commands",
-    "description": "Drush policy commands that restrict destructive commands (sql:drop, sql:sync, core:rsync, site:install) to local targets.",
+    "description": "Drush policy guard that restricts destructive commands (sql:drop, sql:sync, core:rsync, site:install) to allowed targets.",
     "type": "drupal-drush",
     "license": "MIT",
-    "keywords": ["drupal", "drush", "policy", "safeguard"],
+    "keywords": [
+        "drupal",
+        "drush",
+        "policy",
+        "safeguard"
+    ],
     "homepage": "https://github.com/helga-agentur/drush-policy-commands",
     "require": {
         "php": ">=8.3"
+    },
+    "suggest": {
+        "drupal/core-composer-scaffold": "Scaffolds the listener adapter into drush/Listeners (ships with drupal/recommended-project)"
     },
     "conflict": {
         "drush/drush": "<13.7"
@@ -16,5 +24,27 @@
             "HelgaAgentur\\DrushPolicyCommands\\": "src"
         }
     },
-    "minimum-stability": "stable"
+    "minimum-stability": "stable",
+    "require-dev": {
+        "drush/drush": "^13.7",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "HelgaAgentur\\DrushPolicyCommands\\Tests\\": "tests"
+        }
+    },
+    "config": {
+        "allow-plugins": {}
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "extra": {
+        "drupal-scaffold": {
+            "file-mapping": {
+                "[project-root]/drush/Listeners/PolicyGuardProxyListener.php": "stubs/PolicyGuardProxyListener.php"
+            }
+        }
+    }
 }
