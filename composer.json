@@ -1,9 +1,14 @@
 {
     "name": "helga-agentur/drush-policy-commands",
-    "description": "Drush policy commands that restrict destructive commands (sql:drop, sql:sync, core:rsync, site:install) to local targets.",
+    "description": "Drush policy guard that restricts destructive commands (sql:drop, sql:sync, core:rsync, site:install) to allowed targets.",
     "type": "drupal-drush",
     "license": "MIT",
-    "keywords": ["drupal", "drush", "policy", "safeguard"],
+    "keywords": [
+        "drupal",
+        "drush",
+        "policy",
+        "safeguard"
+    ],
     "homepage": "https://github.com/helga-agentur/drush-policy-commands",
     "require": {
         "php": ">=8.3"
